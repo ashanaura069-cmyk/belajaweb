@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Aesthetic - Katalog Lezat</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --sage-green: #a8b89c;
+            --soft-pink: #fbc7d4;
+            --cream: #fdf6e3;
+            --dark-text: #5d5d5d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cream);
+            color: var(--dark-text);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Headers */
+        .hero-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px;
+            background: white;
+        }
+
+        .hero-banner {
+            flex: 1;
+            min-width: 300px;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            border: 4px solid var(--soft-pink);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-bar a {
+            text-decoration: none;
+            color: var(--sage-green);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        h2.section-title {
+            text-align: center;
+            background: var(--soft-pink);
+            color: white;
+            padding: 15px;
+            margin: 40px 0 20px 0;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            margin: 15px 0 5px;
+            color: var(--sage-green);
+        }
+
+        .price {
+            font-weight: bold;
+            color: #e91e63;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .btn-add {
+            background: var(--sage-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #8e9e82;
+        }
+
+        /* Floating Cart */
+        #cart-tab {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #ffc107; /* Warna Kuning Keranjang */
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 2000;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: red;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 12px;
+        }
+
+        /* Sidebar Cart */
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 350px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: 0.4s;
+            z-index: 3000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+
+        .checkout-btn {
+            background: #25d366;
+            color: white;
+            width: 100%;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .hero-banner { height: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-container">
+        <div class="hero-banner" style="background-image: url( 'https://i.ibb.co.com/B5MkyRxd/IMG-20260329-104536.jpg" alt="IMG-20260329-104536.jpg' );"></div>
+        <div class="hero-banner" style="background-image: url( 'https://i.ibb.co.com/Vcry469T/IMG-20260329-104602.jpg" alt="IMG-20260329-104602' );"></div>
+    </div>
+
+    <nav class="nav-bar">
+        <a href="#modern">Kue Modern</a>
+        <a href="#tradisional">Kue Tradisional</a>
+    </nav>
+
+    <h2 class="section-title" id="modern">PILIHAN KUE MODERN FAVORIT</h2>
+    <div class="menu-grid" id="modern-list">
+        </div>
+
+    <h2 class="section-title" id="tradisional">KELEZATAN KUE TRADISIONAL</h2>
+    <div class="menu-grid" id="tradisional-list">
+        </div>
+
+    <div id="cart-tab" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cart-count">0</span>
+    </div>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <h3>Pesanan Anda</h3>
+        <div id="cart-items-list"></div>
+        <hr>
+        <h4>Total: <span id="total-price">Rp 0</span></h4>
+        <button class="checkout-btn" onclick="checkoutWhatsApp()">
+            <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+        </button>
+        <button onclick="toggleCart()" style="width:100%; margin-top:10px; border:none; background:#eee; padding:10px; cursor:pointer;">Tutup</button>
+    </div>
+
+    <script>
+        const products = [
+            // Modern
+            { id: 1, category: 'modern', name: 'Kue Tart', price: 150000, img: 'https://i.ibb.co.com/d0rsRpr7/IMG-20260327-WA0017.jpg' },
+            { id: 2, category: 'modern', name: 'Brownies', price: 65000, img: 'https://i.ibb.co.com/zWWXzXPL/IMG-20260327-WA0018.jpg' },
+            { id: 3, category: 'modern', name: 'Cheesecake', price: 120000, img: 'https://i.ibb.co.com/nsQvNWKm/IMG-20260327-WA0019.jpg' },
+            { id: 4, category: 'modern', name: 'Cupcake', price: 15000, img: 'https://i.ibb.co.com/Qv9yrFzQ/IMG-20260327-WA0020.jpg' },
+            { id: 5, category: 'modern', name: 'Dessert Box', price: 45000, img: 'https://i.ibb.co.com/yF6vJ2ZK/IMG-20260327-WA0021.jpg' },
+            { id: 6, category: 'modern', name: 'Kue Ulang Tahun', price: 200000, img: 'https://i.ibb.co.com/B8c2PyS/IMG-20260327-WA0022.jpg' },
+            // Tradisional
+            { id: 7, category: 'tradisional', name: 'Bika Ambon', price: 55000, img: 'https://i.ibb.co.com/JYLVLSF/IMG-20260327-WA0013.jpg' },
+            { id: 8, category: 'tradisional', name: 'Kue Lumpur', price: 5000, img: 'https://i.ibb.co.com/FqnLTL0F/IMG-20260327-WA0012.jpg' },
+            { id: 9, category: 'tradisional', name: 'Putu Ayu', price: 3000, img: 'https://i.ibb.co.com/qMfXxqp4/IMG-20260327-WA0016.jpg' },
+            { id: 10, category: 'tradisional', name: 'Dadar Gulung', price: 4000, img: 'https://i.ibb.co.com/4RLjtWrY/IMG-20260327-WA0015.jpg' },
+            { id: 11, category: 'tradisional', name: 'Lapis', price: 10000, img: 'https://i.ibb.co.com/b5bZX3cw/IMG-20260327-WA0014.jpg' },
+        ];
+
+        let cart = [];
+
+        function renderProducts() {
+            const modernList = document.getElementById('modern-list');
+            const tradList = document.getElementById('tradisional-list');
+
+            products.forEach(p => {
+                const html = `
+                    <div class="card">
+                        <img src="${p.img}" alt="${p.name}">
+                        <h3>${p.name}</h3>
+                        <span class="price">Rp ${p.price.toLocaleString()}</span>
+                        <button class="btn-add" onclick="addToCart(${p.id})">Tambah ke Keranjang</button>
+                    </div>
+                `;
+                if(p.category === 'modern') modernList.innerHTML += html;
+                else tradList.innerHTML += html;
+            });
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCart();
+        }
+
+        function updateCart() {
+            const list = document.getElementById('cart-items-list');
+            const count = document.getElementById('cart-count');
+            const total = document.getElementById('total-price');
+            
+            list.innerHTML = '';
+            let totalVal = 0;
+
+            cart.forEach((item, index) => {
+                totalVal += item.price;
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <span>${item.name}</span>
+                        <span>Rp ${item.price.toLocaleString()}</span>
+                        <button onclick="removeItem(${index})" style="color:red; border:none; background:none; cursor:pointer;">x</button>
+                    </div>
+                `;
+            });
+
+            count.innerText = cart.length;
+            total.innerText = `Rp ${totalVal.toLocaleString()}`;
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('active');
+        }
+
+        function checkoutWhatsApp() {
+            if(cart.length === 0) return alert('Keranjang masih kosong!');
+            
+            let phone = "6283809565793";
+            let text = "*HALO SAYA MAU PESAN KUE*%0A%0A";
+            let total = 0;
+
+            cart.forEach((item, i) => {
+                text += `${i+1}. ${item.name} - Rp ${item.price.toLocaleString()}%0A`;
+                total += item.price;
+            });
+
+            text += `%0A*TOTAL: Rp ${total.toLocaleString()}*%0A%0AMohon diproses ya!`;
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
